@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Spark / large data (see a4-pyspark-analytics/DATA.md)
+*.csv
+*.csv.zip
+flights_data.txt
+worker_shifts.txt
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Env / IDE / OS
+.env
+.idea/
+.vscode/
+.DS_Store
