@@ -1,0 +1,20 @@
+2021-12-10,Southwest Airlines Co.,IAH
+2021-09-27,American Airlines Inc.,AMA
+2021-08-29,Delta Air Lines Inc.,LGA
+2021-04-23,Hawaiian Airlines Inc.,OGG
+2021-08-20,Southwest Airlines Co.,HOU
+2021-11-19,Envoy Air,ORD
+2021-04-23,SkyWest Airlines Inc.,SJC
+2021-04-18,"Commutair Aka Champlain Enterprises, Inc."
+2021-01-29,SkyWest Airlines Inc.,ASE
+2021-06-29,Delta Air Lines Inc.,SMF
+2021-06-10,United Air Lines Inc.,EWR
+2021-01-12,"GoJet Airlines, LLC d/b/a United Express"
+2021-06-15,SkyWest Airlines Inc.,PNS
+2021-09-16,Southwest Airlines Co.,SNA
+2021-06-15,Southwest Airlines Co.,BWI
+2021-10-29,Southwest Airlines Co.,RDU
+2021-12-29,United Air Lines Inc.,BOS
+2021-09-29,Delta Air Lines Inc.,VPS
+2021-05-24,American Airlines Inc.,LAX
+2021-07-15,Republic Airlines,SDF

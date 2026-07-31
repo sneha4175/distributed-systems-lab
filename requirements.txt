@@ -1,0 +1,4 @@
+# Dependencies for a4-pyspark-analytics.
+# The a1 TCP file server uses only the Python 3 standard library.
+pyspark>=3.4
+python-dotenv>=1.0
