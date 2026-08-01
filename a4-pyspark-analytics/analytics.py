@@ -1,3 +1,25 @@
+"""
+PySpark batch analytics over a 2021 US flights dataset.
+
+Runs two independent jobs against the same data, one per Spark API:
+
+Problem 1 (RDD / MapReduce) -- reads ``flights_data.txt`` (one flight per line,
+``date,airline,origin``) and counts, for every pair of airlines that operated
+out of the same origin airport on the same day, how often that pair co-occurs.
+Output: an RDD of ``((airline_a, airline_b), count)`` sorted by count descending
+then by pair alphabetically (top 10 printed).
+
+Problem 2 (DataFrame / Spark SQL) -- reads ``Dataset/Combined_Flights_2021.csv``
+and answers four queries: the airline with the most cancellations in January
+2021, the number of diverted flights in November 2021, the average airtime on
+the Los Angeles -> New York route, and the count of unique dates with a missing
+departure time. Results are printed to stdout.
+
+Input paths and the Spark master default to local files / ``local[*]`` and can be
+overridden with the AIRLINE_TXT_FILE, AIRLINE_CSV_FILE, and SPARK_CONTEXT
+environment variables (loaded from a .env file if present).
+"""
+
 import os
 from itertools import permutations, combinations
 from dotenv import load_dotenv
@@ -71,9 +93,9 @@ def co_occurring_airline_pairs_by_origin(flights_data: RDD) -> RDD:
 
 def air_flights_most_canceled_flights(flights: DataFrame) -> str:
     """
-    Takes the flight data as a DataFrame and finds the airline that had the most canceled flights on Sep. 2021
+    Takes the flight data as a DataFrame and finds the airline that had the most canceled flights in January 2021.
     :param flights: Spark DataFrame of the flights CSV file.
-    :return: The name of the airline with most canceled flights on Jan. 2021.
+    :return: The name of the airline with most canceled flights in January 2021.
     """
     most_canceled_airline = (
         flights.filter("Cancelled = 1 AND Month = 1")
@@ -89,9 +111,9 @@ def air_flights_most_canceled_flights(flights: DataFrame) -> str:
 def air_flights_diverted_flights(flights: DataFrame) -> int:
     """
     Takes the flight data as a DataFrame and calculates the number of flights that were diverted in the period of
-    20-30 Nov. 2021.
+    1-30 Nov. 2021.
     :param flights: Spark DataFrame of the flights CSV file.
-    :return: The number of diverted flights between 20-30 Nov. 2021.
+    :return: The number of diverted flights between 1-30 Nov. 2021.
     """
     result = flights.filter(
         "Diverted = 1 AND DayofMonth >= 1 AND DayofMonth <= 30 AND Month = 11"
@@ -101,11 +123,11 @@ def air_flights_diverted_flights(flights: DataFrame) -> int:
 
 def air_flights_avg_airtime(flights: DataFrame) -> float:
     """
-    Takes the flight data as a DataFrame and calculates the average airtime of the flights from Nashville, TN to
-    Chicago, IL.
+    Takes the flight data as a DataFrame and calculates the average airtime of the flights from Los Angeles, CA to
+    New York, NY.
     :param flights: Spark DataFrame of the flights CSV file.
-    :return: The average airtime average airtime of the flights from Nashville, TN to
-    Chicago, IL.
+    :return: The average airtime of the flights from Los Angeles, CA to
+    New York, NY.
     """
     avg_airtime = (
         flights.filter(
