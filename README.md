@@ -1,7 +1,5 @@
 # Distributed Systems Lab
 
-Coursework from **COMP 6231 — Distributed Systems Design** (Concordia University, Fall 2024),
-cleaned up and extended beyond the original assignment requirements.
 
 Two self-contained pieces:
 
